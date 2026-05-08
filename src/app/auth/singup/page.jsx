@@ -1,24 +1,37 @@
 "use client"
 import { authClient } from "@/lib/auth-client";
-import { Check } from "@gravity-ui/icons";
-import { Button, Description, FieldError, Form, Input, Label, TextField } from "@heroui/react";
+import { Check, Eye, EyeSlash } from "@gravity-ui/icons";
+import { Button, Description, FieldError, Form, Input, InputGroup, Label, TextField } from "@heroui/react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 const SingUpPage = () => {
+    const router = useRouter();
+    const [isVisible, setIsVisible] = useState(false);
 
     const onSubmit = async (e) => {
+
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
         const userData = Object.fromEntries(formData.entries())
-        console.log("submitted with", userData);
+        // console.log("submitted with", userData);
 
         const { data, error } = await authClient.signUp.email({
             name: userData.name,
             email: userData.email,
             password: userData.password,
-
         })
 
-        console.log("submitted response", {data, error});
+        if (data) {
+            router.push("/auth/signin");
+        }
+
+        // console.log("submitted response", { data, error });
+        if (error) {
+            alert("error signin up" + error.message)
+        } if (data) {
+            alert('sign up successful')
+        }
     };
 
 
@@ -77,7 +90,26 @@ const SingUpPage = () => {
                         }}
                     >
                         <Label>Password</Label>
-                        <Input name="password" placeholder="Enter your password" />
+                        {/* <Input name="password" placeholder="Enter your password" /> */}
+                        <InputGroup>
+                            <InputGroup.Input
+                                className="w-full "
+                                type={isVisible ? "text" : "password"}
+                                name="password"
+                                placeholder="Enter your password"
+                            />
+                            <InputGroup.Suffix className="pr-0">
+                                <Button
+                                    isIconOnly
+                                    aria-label={isVisible ? "Hide password" : "Show password"}
+                                    size="sm"
+                                    variant="ghost"
+                                    onPress={() => setIsVisible(!isVisible)}
+                                >
+                                    {isVisible ? <Eye className="size-4" /> : <EyeSlash className="size-4" />}
+                                </Button>
+                            </InputGroup.Suffix>
+                        </InputGroup>
                         <Description>Must be at least 8 characters with 1 uppercase and 1 number</Description>
                         <FieldError />
                     </TextField>
