@@ -1,5 +1,6 @@
 import React from 'react';
 import NavLinks from './NavLinks';
+import NavMiddleLinks from './NavMiddleLinks';
 
 const Navbar = () => {
     return (
@@ -25,6 +26,9 @@ const Navbar = () => {
                         </ul>
                     </div>
                     <a className="btn btn-ghost text-xl">daisyUI</a>
+                </div>
+                <div className='flex gap-5'>
+                    <NavMiddleLinks></NavMiddleLinks>
                 </div>
                 <div className="navbar-end space-x-5">
                     <NavLinks></NavLinks>

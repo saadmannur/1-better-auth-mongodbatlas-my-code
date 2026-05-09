@@ -14,13 +14,12 @@ const NavLinks = () => {
             <span className="text-xs text-muted">Large</span>
         </div>)
     }
-    console.log("data from sign in",data);
+    // console.log("data from sign in",data);
     const user = data?.user;
     // console.log(user);
 
 
     const links = <>
-        <div><Link href={"/"}>Home</Link></div>
         <div>
             {
                 user ?
@@ -32,8 +31,8 @@ const NavLinks = () => {
                     </div> :
 
                     <div className='flex justify-center items-center gap-5'>
-                        <div><Link href={"/auth/signin"}>SignIn</Link></div>
-                        <div><Link href={"/auth/singup"}>SignUp</Link></div>
+                        <Button><Link href={"/auth/signin"}>SignIn</Link></Button>
+                        <Button><Link href={"/auth/singup"}>SignUp</Link></Button>
                     </div>
             }
         </div>
